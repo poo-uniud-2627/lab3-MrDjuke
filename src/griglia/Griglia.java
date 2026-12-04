@@ -4,6 +4,7 @@ package griglia;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Iterator;
 
 /**
  * Una griglia di righe × colonne caselle, per qualunque tipo di valore T. Ogni casella è vuota o
@@ -12,12 +13,11 @@ import java.util.List;
  * IL PEZZO MANCANTE: i campi e i corpi dei metodi segnati «scrivete qui». I contratti sono nei commenti.
  * Non cambiate le intestazioni dei metodi (nome, parametri, tipo restituito) né quella della classe.
  */
-public class Griglia<T> {
+public class Griglia<T> implements Iterable<T> {
     // scrivete qui i campi che vi servono
     private int righe;
     private int colonne;
     private List<List<T>> caselle;
-
 
     /**
      * Una griglia con tutte le caselle vuote. Se righe < 1 o colonne < 1 lancia IllegalArgumentException.
@@ -52,7 +52,7 @@ public class Griglia<T> {
 
     /** Vero se la casella (riga, colonna) è dentro la griglia. */
     public boolean isDentro(int riga, int colonna) {
-        return riga >= 0 && riga < righe && colonna >= 0 && colonna < colonne;
+       return riga >= 0 && riga < righe && colonna >= 0 && colonna < this.colonne;
     }
 
     /** Il valore nella casella, null se è vuota. Se la casella è fuori lancia IllegalArgumentException. */
@@ -215,5 +215,20 @@ public class Griglia<T> {
             s.append("\n");
         }
         return s.toString();
+    }
+
+    /** I valori delle caselle piene, riga per riga, da sinistra a destra (per il for). Ogni chiamata dà un iteratore
+     *  nuovo, che parte dalla prima casella piena. */
+    @Override 
+    public Iterator<T> iterator(){
+        List<T> pieni = new ArrayList<>();
+        for (int r = 0; r < getRighe(); r++){
+            for (int c = 0; c < getColonne(); c++){
+                if (!isVuota(r, c)) pieni.add(get(r,c));
+            }
+        }
+
+        return pieni.iterator();
+
     }
 }
